@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "generated_at": "2026-03-11T16:09:06",
+    "data_directory": "data",
+    "files_found": 5,
+    "files_processed": 2,
+    "files_failed": 3
+  },
+  "overall_summary": {
+    "total_rows": 7,
+    "total_revenue": 836250.0,
+    "revenue_by_product": {
+      "Keyboard": 30000.0,
+      "Laptop": 720000.0,
+      "Monitor": 66000.0,
+      "Mouse": 20250.0
+    }
+  },
+  "successful_files": [
+    {
+      "filename": "store_a.csv",
+      "rows_read": 4,
+      "total_revenue": 543000.0,
+      "revenue_by_product": {
+        "Keyboard": 18000.0,
+        "Laptop": 450000.0,
+        "Monitor": 66000.0,
+        "Mouse": 9000.0
+      }
+    },
+    {
+      "filename": "store_b.csv",
+      "rows_read": 3,
+      "total_revenue": 293250.0,
+      "revenue_by_product": {
+        "Keyboard": 12000.0,
+        "Laptop": 270000.0,
+        "Mouse": 11250.0
+      }
+    }
+  ],
+  "error_details": [
+    {
+      "filename": "store_c_corrupted.csv",
+      "error_type": "AttributeError",
+      "error_message": "'NoneType' object has no attribute 'strip'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 189, in process_directory\n    rows = read_csv_with_retry(filepath)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 80, in read_csv_with_retry\n    return _parse_csv(filepath)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 124, in _parse_csv\n    row = {k.strip(): v.strip() for k, v in raw_row.items()}\n           ^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'strip'"
+    },
+    {
+      "filename": "store_d_empty.csv",
+      "error_type": "EmptyFileError",
+      "error_message": "File 'store_d_empty.csv' is empty.",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 189, in process_directory\n    rows = read_csv_with_retry(filepath)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 80, in read_csv_with_retry\n    return _parse_csv(filepath)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 107, in _parse_csv\n    raise EmptyFileError(filepath)\nEmptyFileError: File 'store_d_empty.csv' is empty."
+    },
+    {
+      "filename": "store_e_wrong_format.csv",
+      "error_type": "MissingColumnsError",
+      "error_message": "File 'store_e_wrong_format.csv' is missing required columns: ['product', 'qty', 'price', 'date']",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 189, in process_directory\n    rows = read_csv_with_retry(filepath)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 80, in read_csv_with_retry\n    return _parse_csv(filepath)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/claude/day11_pm/file_processor_resilient.py\", line 121, in _parse_csv\n    raise MissingColumnsError(filepath, missing)\nMissingColumnsError: File 'store_e_wrong_format.csv' is missing required columns: ['product', 'qty', 'price', 'date']"
+    }
+  ]
+}

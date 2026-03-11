@@ -1,0 +1,15 @@
+2026-03-11 16:09:55,494 | WARNING  | ZeroDivisionError: 10 / 0
+2026-03-11 16:09:55,495 | WARNING  | TypeError in divide: unsupported operand type(s) for /: 'int' and 'str'
+2026-03-11 16:09:55,495 | INFO     | safe_json_load: successfully loaded 'outputs/processing_report.json'
+2026-03-11 16:09:55,495 | ERROR    | safe_json_load: file not found — 'nonexistent.json'
+2026-03-11 16:09:55,496 | ERROR    | safe_json_load: invalid JSON in 'logs/_bad_test.json' — line 1 col 3: Expecting property name enclosed in double quotes
+2026-03-11 16:09:55,496 | DEBUG    | process_data iteration complete, item='10'
+2026-03-11 16:09:55,496 | DEBUG    | process_data iteration complete, item='20'
+2026-03-11 16:09:55,496 | WARNING  | process_data skipped item='abc': invalid literal for int() with base 10: 'abc'
+2026-03-11 16:09:55,496 | DEBUG    | process_data iteration complete, item='abc'
+2026-03-11 16:09:55,496 | DEBUG    | process_data iteration complete, item='30'
+2026-03-11 16:09:55,496 | WARNING  | process_data skipped item=None: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+2026-03-11 16:09:55,496 | DEBUG    | process_data iteration complete, item=None
+2026-03-11 16:09:55,496 | DEBUG    | process_data iteration complete, item='40'
+2026-03-11 16:09:55,496 | WARNING  | process_data skipped item='3.9': invalid literal for int() with base 10: '3.9'
+2026-03-11 16:09:55,496 | DEBUG    | process_data iteration complete, item='3.9'
